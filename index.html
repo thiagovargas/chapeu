@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth bg-black text-white">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natanael Chapéu | Barbeiro Designer</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        black: "#000000",
+                        gold: "#D4AF37",
+                        accent: "#FFD700",
+                        slate: {
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            400: '#94A3B8'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Noto Serif JP', 'serif']
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+JP:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- SVG Icons (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- GSAP & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Swiper.js -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-black text-white font-sans selection:bg-gold selection:text-black overflow-x-hidden relative">
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor"
+        class="fixed w-6 h-6 border-2 border-gold rounded-full pointer-events-none z-[9999] opacity-0 mix-blend-difference hidden md:block">
+    </div>
+    <div id="custom-cursor-dot"
+        class="fixed w-1 h-1 bg-gold rounded-full pointer-events-none z-[9999] opacity-0 mix-blend-difference hidden md:block">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-4 left-4 right-4 z-50 px-6 py-4 flex justify-between items-center transition-all duration-300 rounded-2xl border border-white/5 bg-black/40 backdrop-blur-xl"
+        id="navbar">
+        <a href="#hero" class="flex items-center gap-3 group">
+            <img src="img_src/logo_chapeu.png" class="h-10 w-auto logo-gold" alt="Logo">
+            <div class="text-2xl font-display font-bold tracking-tight">
+                <span class="text-gold">N</span>.CHAPÉU
+            </div>
+        </a>
+        <div class="hidden md:flex space-x-8 text-xs uppercase tracking-[0.2em] font-medium">
+            <a href="#hero" class="hover:text-gold transition-colors duration-300">Início</a>
+            <a href="#gallery" class="hover:text-gold transition-colors duration-300">Cortes</a>
+            <a href="#services" class="hover:text-gold transition-colors duration-300">Serviços</a>
+            <a href="#about" class="hover:text-gold transition-colors duration-300">Sobre</a>
+            <a href="#contact" class="hover:text-gold transition-colors duration-300 relative group">
+                <span class="relative z-10">Agendar</span>
+                <span
+                    class="absolute bottom-0 left-0 w-full h-[1px] bg-gold scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+            </a>
+        </div>
+        <button class="md:hidden text-white" id="menu-btn" aria-label="Abrir menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-black/95 backdrop-blur-2xl z-[100] flex flex-col items-center justify-center space-y-8 text-2xl font-display translate-x-full transition-transform duration-500">
+        <button id="close-menu" class="absolute top-8 right-8 text-white" aria-label="Fechar menu">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#hero" class="hover:text-gold transition-colors">Início</a>
+        <a href="#gallery" class="hover:text-gold transition-colors">Cortes</a>
+        <a href="#services" class="hover:text-gold transition-colors">Serviços</a>
+        <a href="#differentials" class="hover:text-gold transition-colors">Diferenciais</a>
+        <a href="#about" class="hover:text-gold transition-colors">Sobre</a>
+        <a href="#contact" class="hover:text-gold transition-colors">Agendar</a>
+    </div>
+
+    <!-- 1) HERO (Anchor) -->
+    <header id="hero"
+        class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-32 pb-20">
+        <div class="absolute inset-0 z-0">
+            <!-- Background Image with Progressive Blur -->
+            <img src="img_src/566152267_18511309474064404_3714371978726020341_n.jpg" alt="Natanael Chapéu Trabalhando"
+                class="w-full h-full object-cover object-[70%_center] md:object-center opacity-40 grayscale"
+                id="hero-img">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/80 progressive-blur"></div>
+            <!-- Dynamic Aura Background -->
+            <div
+                class="absolute top-1/4 left-1/4 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-gold/10 rounded-full blur-[80px] md:blur-[120px] mix-blend-screen animate-pulse pointer-events-none">
+            </div>
+            <div
+                class="absolute bottom-1/4 right-1/4 w-[250px] md:w-[400px] h-[250px] md:h-[400px] bg-white/5 rounded-full blur-[70px] md:blur-[100px] mix-blend-screen pointer-events-none">
+            </div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto flex flex-col items-center">
+            <div class="inline-flex items-center gap-3 px-4 py-2 border border-white/10 rounded-full bg-white/5 backdrop-blur-md mb-8 opacity-0 translate-y-4"
+                id="hero-badge">
+                <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                <span class="text-[10px] md:text-xs tracking-widest uppercase font-medium text-gray-300">Agenda
+                    Aberta</span>
+            </div>
+
+            <h1
+                class="text-4xl sm:text-6xl md:text-9xl font-display font-bold leading-[1.1] md:leading-[0.9] mb-6 overflow-hidden">
+                <span class="block opacity-0 translate-y-full" id="hero-title-1">O CORTE DE</span>
+                <span class="block opacity-0 translate-y-full text-gold italic font-serif"
+                    id="hero-title-2">AUTORIDADE</span>
+            </h1>
+
+            <p class="text-base md:text-xl text-gray-400 mb-10 md:mb-12 max-w-2xl font-light opacity-0" id="hero-desc">
+                Expertise em visagismo e acabamentos impecáveis para o homem moderno. Muito mais que um corte, um
+                posicionamento.
+            </p>
+
+            <div class="opacity-0 translate-y-10 flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto"
+                id="hero-cta">
+                <a href="#contact"
+                    class="px-8 py-4 bg-gold text-black font-extrabold uppercase tracking-widest text-xs md:text-sm hover:scale-105 transition-transform duration-300 btn-shimmer cursor-pointer rounded-sm text-center">
+                    Agendar Horário
+                </a>
+                <a href="#gallery"
+                    class="px-8 py-4 border border-white/20 text-white font-medium uppercase tracking-widest text-xs md:text-sm hover:bg-white/5 transition-colors duration-300 flex items-center justify-center gap-2 cursor-pointer rounded-sm text-center">
+                    Ver Portfólio <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 hidden sm:flex"
+            id="hero-scroll">
+            <span class="text-[10px] uppercase tracking-[0.3em] text-gray-500">Scroll</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-gold to-transparent"></div>
+        </div>
+    </header>
+
+    <!-- 2) DIVISOR MARQUEE -->
+    <div
+        class="w-full border-y border-white/10 bg-black/50 backdrop-blur-sm py-4 overflow-hidden flex whitespace-nowrap">
+        <div class="animate-marquee flex gap-12 text-sm uppercase tracking-[0.3em] font-medium text-gray-400">
+            <span>Visagismo</span><span class="text-gold">•</span>
+            <span>Corte Clássico</span><span class="text-gold">•</span>
+            <span>Barboterapia</span><span class="text-gold">•</span>
+            <span>Fade Master</span><span class="text-gold">•</span>
+            <span>Design de Sobrancelha</span><span class="text-gold">•</span>
+            <span>Visagismo</span><span class="text-gold">•</span>
+            <span>Corte Clássico</span><span class="text-gold">•</span>
+            <span>Barboterapia</span><span class="text-gold">•</span>
+            <span>Fade Master</span><span class="text-gold">•</span>
+        </div>
+    </div>
+
+    <!-- 3) GALERIA DE CORTES -->
+    <section id="gallery" class="py-32 bg-black relative">
+        <div class="container mx-auto px-6 mb-20 text-center">
+            <h2 class="text-sm uppercase tracking-[0.4em] text-gold mb-4 font-medium">Portfólio</h2>
+            <h3 class="text-5xl md:text-6xl font-display font-bold">A Arte em Foco</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-1 px-1" id="gallery-grid">
+            <div class="group relative aspect-[3/4] overflow-hidden gallery-item bg-slate-900">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 flex items-center justify-center">
+                    <span class="text-white border px-4 py-2 text-xs uppercase tracking-widest">Ver Detalhes</span>
+                </div>
+                <img src="img_src/525767599_1328230922340880_9034573158267610323_n.jpg"
+                    class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+            </div>
+            <div class="group relative aspect-[3/4] overflow-hidden gallery-item bg-slate-900 mt-0 lg:mt-12">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 flex items-center justify-center">
+                    <span class="text-white border px-4 py-2 text-xs uppercase tracking-widest">Ver Detalhes</span>
+                </div>
+                <img src="img_src/532296458_18520617721036436_3512682476974415655_n.jpg"
+                    class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+            </div>
+            <div class="group relative aspect-[3/4] overflow-hidden gallery-item bg-slate-900">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 flex items-center justify-center">
+                    <span class="text-white border px-4 py-2 text-xs uppercase tracking-widest">Ver Detalhes</span>
+                </div>
+                <img src="img_src/554923495_17907071952251964_6957677215081761653_n.jpg"
+                    class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+            </div>
+            <div class="group relative aspect-[3/4] overflow-hidden gallery-item bg-slate-900 mt-0 lg:mt-12">
+                <div
+                    class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 flex items-center justify-center">
+                    <span class="text-white border px-4 py-2 text-xs uppercase tracking-widest">Ver Detalhes</span>
+                </div>
+                <img src="img_src/558979756_782426977917962_836747623441452839_n.jpg"
+                    class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+            </div>
+        </div>
+    </section>
+
+    <!-- 4) SERVIÇOS (Guide) -->
+    <section id="services" class="py-32 relative">
+        <div class="absolute inset-0 bg-[#050505] z-0"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20">
+                <div>
+                    <h2 class="text-sm uppercase tracking-[0.4em] text-gold mb-4 font-medium">Menu de Experiências</h2>
+                    <h3 class="text-5xl md:text-6xl font-display font-bold">Serviços <br><span
+                            class="text-gray-500 italic font-serif">Premium</span></h3>
+                </div>
+                <p class="text-gray-400 max-w-sm text-sm mt-6 md:mt-0 leading-relaxed font-light">
+                    Meticulosamente desenhados para elevar seu posicionamento de imagem e autoridade visual.
+                </p>
+            </div>
+
+            <!-- Main Services & Combos -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+                <!-- Highlight: Natanael Specific -->
+                <div
+                    class="liquid-glass premium-card p-10 flex flex-col group transition-all duration-500 cursor-pointer rounded-3xl relative service-card lg:scale-105 z-20 border-gold/40 shadow-gold/5 shadow-2xl">
+                    <div
+                        class="absolute -top-10 -right-10 w-40 h-40 bg-gold/15 rounded-full blur-3xl group-hover:bg-gold/25 transition-all duration-700">
+                    </div>
+                    <div
+                        class="absolute top-6 right-6 text-[10px] uppercase tracking-[0.2em] text-gold border border-gold/30 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md font-bold">
+                        Experiência Signature</div>
+                    <div
+                        class="mb-8 w-14 h-14 bg-gold/10 rounded-2xl flex items-center justify-center border border-gold/20 group-hover:border-gold/50 transition-colors shadow-inner">
+                        <i data-lucide="crown" class="w-7 h-7 text-gold"></i>
+                    </div>
+                    <h4
+                        class="text-3xl font-display font-bold mb-5 tracking-tight group-hover:text-gold transition-colors">
+                        Combo Signature</h4>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-10 flex-grow font-light">
+                        A jornada definitiva de visagismo. Inclui consultoria de imagem, corte geométrico, ritual de
+                        barboterapia com ozônio e toalhas aquecidas.
+                    </p>
+                    <a href="#contact"
+                        class="w-full py-4 bg-gold text-black text-xs uppercase tracking-[0.3em] font-black text-center btn-shimmer rounded-xl hover:scale-[1.02] active:scale-95 transition-transform">
+                        Reserva Exclusiva
+                    </a>
+                </div>
+
+                <div
+                    class="liquid-glass premium-card p-10 flex flex-col group transition-all duration-500 cursor-pointer rounded-3xl relative service-card z-10 border-white/10 hover:border-gold/40">
+                    <div
+                        class="absolute -top-10 -right-10 w-32 h-32 bg-white/5 rounded-full blur-3xl group-hover:bg-gold/10 transition-all duration-700">
+                    </div>
+                    <div
+                        class="mb-8 w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:border-gold/30 transition-colors">
+                        <i data-lucide="scissors"
+                            class="w-7 h-7 text-gray-400 group-hover:text-gold transition-colors"></i>
+                    </div>
+                    <h4 class="text-2xl font-display font-bold mb-4 group-hover:text-gold transition-colors">Corte de
+                        Autoridade</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8 flex-grow font-light">
+                        Design estratégico fundamentado em visagismo. Natanael molda sua imagem para transmitir poder,
+                        confiança e sofisticação inigualável.
+                    </p>
+                    <div class="border-t border-white/10 pt-6 mt-auto">
+                        <a href="#contact"
+                            class="text-[10px] uppercase tracking-[0.2em] flex items-center justify-between text-gray-400 group-hover:text-gold transition-all duration-300 font-bold">
+                            Agendar Experiência <i data-lucide="arrow-right"
+                                class="w-4 h-4 translate-x-0 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="liquid-glass premium-card p-10 flex flex-col group transition-all duration-500 cursor-pointer rounded-3xl relative service-card z-10 border-white/10 hover:border-gold/40">
+                    <div
+                        class="absolute -top-10 -right-10 w-32 h-32 bg-white/5 rounded-full blur-3xl group-hover:bg-gold/10 transition-all duration-700">
+                    </div>
+                    <div
+                        class="mb-8 w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 group-hover:border-gold/30 transition-colors">
+                        <i data-lucide="droplet"
+                            class="w-7 h-7 text-gray-400 group-hover:text-gold transition-colors"></i>
+                    </div>
+                    <h4 class="text-2xl font-display font-bold mb-4 group-hover:text-gold transition-colors">
+                        Barboterapia Ritual</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8 flex-grow font-light">
+                        Muito além do barbear. Um ritual de relaxamento com óleos essenciais e toalhas quentes,
+                        esculpindo a barba para valorizar seu rosto.
+                    </p>
+                    <div class="border-t border-white/10 pt-6 mt-auto">
+                        <a href="#contact"
+                            class="text-[10px] uppercase tracking-[0.2em] flex items-center justify-between text-gray-400 group-hover:text-gold transition-all duration-300 font-bold">
+                            Agendar Experiência <i data-lucide="arrow-right"
+                                class="w-4 h-4 translate-x-0 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Grid -->
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Planos & Assinaturas -->
+                <div class="space-y-8">
+                    <h5 class="text-xs uppercase tracking-[0.4em] text-gold font-bold flex items-center gap-3">
+                        <span class="w-8 h-[1px] bg-gold"></span> Planos de Assinatura
+                    </h5>
+                    <div class="grid gap-4">
+                        <div
+                            class="liquid-glass p-6 rounded-xl flex justify-between items-center group transition-transform hover:translate-x-2">
+                            <div>
+                                <h6 class="font-display font-bold text-lg">Plano Bronze</h6>
+                                <p class="text-xs text-gray-500 uppercase tracking-widest">Acesso Mensal Seletivo</p>
+                            </div>
+                            <i data-lucide="plus" class="w-4 h-4 text-white/20 group-hover:text-gold"></i>
+                        </div>
+                        <div
+                            class="liquid-glass p-6 rounded-xl flex justify-between items-center group transition-transform hover:translate-x-2">
+                            <div>
+                                <h6 class="font-display font-bold text-lg">Plano Prata</h6>
+                                <p class="text-xs text-gray-500 uppercase tracking-widest">Acompanhamento de Imagem</p>
+                            </div>
+                            <i data-lucide="plus" class="w-4 h-4 text-white/20 group-hover:text-gold"></i>
+                        </div>
+                        <div
+                            class="liquid-glass p-6 rounded-xl flex justify-between items-center border border-gold/20 group transition-transform hover:translate-x-2">
+                            <div>
+                                <h6 class="font-display font-bold text-lg">Plano Ouro</h6>
+                                <p class="text-xs text-gold uppercase tracking-widest">Consultoria Full VIP</p>
+                            </div>
+                            <i data-lucide="star" class="w-4 h-4 text-gold fill-gold"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outros Serviços & Complementos -->
+                <div class="space-y-8">
+                    <h5 class="text-xs uppercase tracking-[0.4em] text-gold font-bold flex items-center gap-3">
+                        <span class="w-8 h-[1px] bg-gold"></span> Estética & Tratamentos
+                    </h5>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 border-b border-white/5 hover:border-gold/30 transition-colors group">
+                            <span class="text-[10px] text-gray-600 block mb-1 uppercase tracking-tighter">Químico</span>
+                            <h6 class="font-medium group-hover:text-gold transition-colors">Selagem Capilar</h6>
+                        </div>
+                        <div class="p-4 border-b border-white/5 hover:border-gold/30 transition-colors group">
+                            <span
+                                class="text-[10px] text-gray-600 block mb-1 uppercase tracking-tighter">Estética</span>
+                            <h6 class="font-medium group-hover:text-gold transition-colors">Limpeza de Pele</h6>
+                        </div>
+                        <div class="p-4 border-b border-white/5 hover:border-gold/30 transition-colors group">
+                            <span
+                                class="text-[10px] text-gray-600 block mb-1 uppercase tracking-tighter">Estética</span>
+                            <h6 class="font-medium group-hover:text-gold transition-colors">Depilação Orbicular</h6>
+                        </div>
+                        <div class="p-4 border-b border-white/5 hover:border-gold/30 transition-colors group">
+                            <span class="text-[10px] text-gray-600 block mb-1 uppercase tracking-tighter">Design</span>
+                            <h6 class="font-medium group-hover:text-gold transition-colors">Design de Sobrancelha</h6>
+                        </div>
+                        <div class="p-4 border-b border-white/5 hover:border-gold/30 transition-colors group">
+                            <span class="text-[10px] text-gray-600 block mb-1 uppercase tracking-tighter">Cuidado</span>
+                            <h6 class="font-medium group-hover:text-gold transition-colors">Educador Capilar</h6>
+                        </div>
+                        <div class="p-4 border-b border-white/5 hover:border-gold/30 transition-colors group">
+                            <span class="text-[10px] text-gray-600 block mb-1 uppercase tracking-tighter">Cor</span>
+                            <h6 class="font-medium group-hover:text-gold transition-colors">Tonalização Barba/Cabelo
+                            </h6>
+                        </div>
+                        <!-- Extra small services -->
+                        <div
+                            class="col-span-full pt-4 flex flex-wrap gap-4 text-[10px] text-gray-600 uppercase tracking-[0.2em]">
+                            <span>Pezinho</span>
+                            <span class="text-gold opacity-50">•</span>
+                            <span>Hidratação Premium</span>
+                            <span class="text-gold opacity-50">•</span>
+                            <span>Massagem Facial</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5) SOBRE (The Story) -->
+    <section id="about" class="py-32 bg-black relative overflow-hidden">
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+            <div class="relative about-img mx-auto lg:mx-0 w-full max-w-md">
+                <div
+                    class="aspect-[4/5] rounded-tl-[100px] rounded-br-[100px] overflow-hidden relative z-10 border border-white/10">
+                    <img src="img_src/567481064_18511846846064404_7018368480064640207_n.jpg"
+                        class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105">
+                </div>
+                <!-- Vibe Elements -->
+                <div
+                    class="absolute -top-10 -left-10 w-full h-full border border-gold/30 rounded-tl-[100px] rounded-br-[100px] z-0">
+                </div>
+                <div
+                    class="absolute p-6 bg-black/80 backdrop-blur-xl border border-white/10 bottom-10 -right-10 rounded-2xl shadow-2xl z-20 hidden md:block">
+                    <div class="flex items-center gap-4">
+                        <div class="text-4xl font-serif text-gold">15+</div>
+                        <div class="text-xs uppercase tracking-widest text-gray-400">Anos de<br>Excelência</div>
+                    </div>
+                </div>
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gold/5 rounded-full blur-[80px] -z-10">
+                </div>
+            </div>
+
+            <div class="about-text">
+                <h2 class="text-sm uppercase tracking-[0.4em] text-gold mb-6 font-medium">A História</h2>
+                <h3 class="text-4xl md:text-5xl font-display font-bold mb-8">Construindo mais que cortes, <span
+                        class="italic text-gray-500 font-serif">esculpindo identidades.</span></h3>
+
+                <div class="space-y-6 text-gray-400 text-lg font-light leading-relaxed">
+                    <p>
+                        Natanael Chapéu não é apenas um barbeiro, é um designer de imagem. Sua abordagem transcende a
+                        técnica de corte tradicional, incorporando princípios profundos de visagismo.
+                    </p>
+                    <p>
+                        Cada movimento da tesoura é estratégico. O objetivo não é apenas cortar os fios, mas equilibrar
+                        proporções, destacar traços marcantes e transmitir exatamente a mensagem que você deseja passar
+                        ao mundo.
+                    </p>
+                </div>
+
+                <div class="mt-12 grid grid-cols-2 gap-8 border-t border-white/10 pt-12">
+                    <div>
+                        <div class="text-gold mb-2"><i data-lucide="clock" class="w-6 h-6"></i></div>
+                        <h5 class="text-white font-bold mb-1">Precisão Britânica</h5>
+                        <p class="text-sm text-gray-500">Zero atrasos, 100% respeito ao seu tempo.</p>
+                    </div>
+                    <div>
+                        <div class="text-gold mb-2"><i data-lucide="award" class="w-6 h-6"></i></div>
+                        <h5 class="text-white font-bold mb-1">Ambiente Seletivo</h5>
+                        <p class="text-sm text-gray-500">Privacidade e conforto em alto padrão.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6) SOCIAL PROOF (Testimonials) -->
+    <section id="testimonials" class="py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[#020202] z-0"></div>
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-gold/5 rounded-full blur-[150px] pointer-events-none">
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-sm uppercase tracking-[0.4em] text-gold mb-4 font-medium">Depoimentos</h2>
+                <h3 class="text-4xl md:text-5xl font-display font-bold">A Voz da Experiência</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <!-- Quotation mark bg -->
+                <div
+                    class="absolute -top-10 -left-6 text-9xl text-white/[0.02] font-serif font-black leading-none pointer-events-none">
+                    "</div>
+
+                <div class="liquid-glass p-8 rounded-2xl testimonial-card border-t border-white/10">
+                    <div class="flex gap-1 mb-6 text-gold">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-8 font-light italic leading-relaxed">"O nível de detalhe é absurdo.
+                        Natanael entende a estrutura do seu rosto antes de dar o primeiro corte. Profissionalismo puro."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-gold font-bold">
+                            RS</div>
+                        <div>
+                            <p class="text-white text-sm font-bold">Ricardo Silva</p>
+                            <p class="text-xs text-gray-500">Empresário</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="liquid-glass p-8 rounded-2xl testimonial-card border-t border-white/10 md:translate-y-8">
+                    <div class="flex gap-1 mb-6 text-gold">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-8 font-light italic leading-relaxed">"Não é só um corte de cabelo, é uma
+                        virada de chave no visual. A barboterapia mudou completamente minha aparência para reuniões."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-gold font-bold">
+                            MG</div>
+                        <div>
+                            <p class="text-white text-sm font-bold">Marcelo Gomes</p>
+                            <p class="text-xs text-gray-500">Consultor Financeiro</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="liquid-glass p-8 rounded-2xl testimonial-card border-t border-white/10">
+                    <div class="flex gap-1 mb-6 text-gold">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-300 mb-8 font-light italic leading-relaxed">"O ambiente é incrível e o corte
+                        impecável. Finalmente encontrei um profissional que entrega exatamente o que a gente almeja."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-gold font-bold">
+                            AL</div>
+                        <div>
+                            <p class="text-white text-sm font-bold">André Luz</p>
+                            <p class="text-xs text-gray-500">Diretor de Arte</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6.5) INSTAGRAM SHOWCASE (Social Authority) -->
+    <section id="instagram" class="py-32 bg-black relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20">
+                <div>
+                    <h2 class="text-sm uppercase tracking-[0.4em] text-gold mb-4 font-medium">Autoridade Digital</h2>
+                    <h3 class="text-5xl md:text-6xl font-display font-bold">Bastidores da <br><span
+                            class="text-gray-500 italic font-serif">Transformação</span></h3>
+                </div>
+                <div class="mt-8 md:mt-0">
+                    <a href="https://www.instagram.com/natanaelchapeu/" target="_blank"
+                        class="group flex items-center gap-3 text-gold font-bold uppercase tracking-widest text-xs hover:text-white transition-colors">
+                        Siga @natanaelchapeu
+                        <span
+                            class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center group-hover:bg-gold group-hover:text-black transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Instagram Carousel -->
+            <div class="swiper-container instagram-swiper overflow-visible">
+                <div class="swiper-wrapper" id="instagram-carousel-wrapper">
+                    <!-- Slides will be generated via JS or inserted here -->
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide instagram-card-slide px-2">
+                        <div class="group relative aspect-square overflow-hidden rounded-2xl instagram-card bg-slate-900 border border-white/5 cursor-pointer"
+                            onclick="openInstaModal(0)">
+                            <img src="img_src/568744597_802961515787976_6993735262113122750_n.jpg"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
+                                <i data-lucide="instagram" class="text-white w-8 h-8"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-white/70">Ver Publicação</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide instagram-card-slide px-2">
+                        <div class="group relative aspect-square overflow-hidden rounded-2xl instagram-card bg-slate-900 border border-white/5 cursor-pointer"
+                            onclick="openInstaModal(1)">
+                            <img src="img_src/567481064_18511846846064404_7018368480064640207_n.jpg"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
+                                <i data-lucide="instagram" class="text-white w-8 h-8"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-white/70">Ver Publicação</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide instagram-card-slide px-2">
+                        <div class="group relative aspect-square overflow-hidden rounded-2xl instagram-card bg-slate-900 border border-white/5 cursor-pointer"
+                            onclick="openInstaModal(2)">
+                            <img src="img_src/566152267_18511309474064404_3714371978726020341_n.jpg"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
+                                <i data-lucide="instagram" class="text-white w-8 h-8"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-white/70">Ver Publicação</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="swiper-slide instagram-card-slide px-2">
+                        <div class="group relative aspect-square overflow-hidden rounded-2xl instagram-card bg-slate-900 border border-white/5 cursor-pointer"
+                            onclick="openInstaModal(3)">
+                            <img src="img_src/564360697_2014911109345758_6990455859421251409_n.jpg"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2">
+                                <i data-lucide="instagram" class="text-white w-8 h-8"></i>
+                                <span class="text-[10px] uppercase tracking-widest text-white/70">Ver Publicação</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Repeat slides to simulate 10 or just add duplicates/placeholders since we have 4 images -->
+                    <div class="swiper-slide instagram-card-slide px-2">
+                        <div class="group relative aspect-square overflow-hidden rounded-2xl instagram-card bg-slate-900 border border-white/5 cursor-pointer"
+                            onclick="openInstaModal(4)"><img
+                                src="img_src/566152267_18511309474064404_3714371978726020341_n.jpg"
+                                class="w-full h-full object-cover grayscale opacity-80 group-hover:opacity-100">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <i data-lucide="instagram" class="text-white w-8 h-8"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide instagram-card-slide px-2">
+                        <div class="group relative aspect-square overflow-hidden rounded-2xl instagram-card bg-slate-900 border border-white/5 cursor-pointer"
+                            onclick="openInstaModal(5)"><img
+                                src="img_src/567481064_18511846846064404_7018368480064640207_n.jpg"
+                                class="w-full h-full object-cover grayscale opacity-80 group-hover:opacity-100">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <i data-lucide="instagram" class="text-white w-8 h-8"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Placeholders for the rest of 10 -->
+                    <div class="swiper-slide instagram-card-slide px-2">
+                        <div class="group relative aspect-square overflow-hidden rounded-2xl instagram-card bg-slate-900 border border-white/5 cursor-pointer"
+                            onclick="openInstaModal(6)"><img
+                                src="img_src/525767599_1328230922340880_9034573158267610323_n.jpg"
+                                class="w-full h-full object-cover grayscale opacity-40 group-hover:opacity-100">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <i data-lucide="instagram" class="text-white w-8 h-8"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide instagram-card-slide px-2">
+                        <div class="group relative aspect-square overflow-hidden rounded-2xl instagram-card bg-slate-900 border border-white/5 cursor-pointer"
+                            onclick="openInstaModal(7)"><img
+                                src="img_src/532296458_18520617721036436_3512682476974415655_n.jpg"
+                                class="w-full h-full object-cover grayscale opacity-40 group-hover:opacity-100">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <i data-lucide="instagram" class="text-white w-8 h-8"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide instagram-card-slide px-2">
+                        <div class="group relative aspect-square overflow-hidden rounded-2xl instagram-card bg-slate-900 border border-white/5 cursor-pointer"
+                            onclick="openInstaModal(8)"><img
+                                src="img_src/554923495_17907071952251964_6957677215081761653_n.jpg"
+                                class="w-full h-full object-cover grayscale opacity-40 group-hover:opacity-100">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <i data-lucide="instagram" class="text-white w-8 h-8"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide instagram-card-slide px-2">
+                        <div class="group relative aspect-square overflow-hidden rounded-2xl instagram-card bg-slate-900 border border-white/5 cursor-pointer"
+                            onclick="openInstaModal(9)"><img
+                                src="img_src/558979756_782426977917962_836747623441452839_n.jpg"
+                                class="w-full h-full object-cover grayscale opacity-40 group-hover:opacity-100">
+                            <div
+                                class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <i data-lucide="instagram" class="text-white w-8 h-8"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Swiper Pagination -->
+                <div class="swiper-pagination !static mt-10"></div>
+            </div>
+        </div>
+
+        <!-- Decorative elements -->
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gold/5 rounded-full blur-[150px] pointer-events-none -z-10">
+        </div>
+    </section>
+
+    <!-- Modal para Instagram -->
+    <div id="insta-modal"
+        class="fixed inset-0 z-[1000] hidden items-center justify-center p-4 md:p-10 pointer-events-none">
+        <div class="absolute inset-0 bg-black/95 backdrop-blur-2xl transition-opacity duration-500 opacity-0"
+            id="modal-bg"></div>
+        <div class="relative z-10 w-full max-w-5xl flex flex-col md:flex-row bg-slate-900 rounded-3xl overflow-hidden shadow-2xl scale-90 opacity-0 transition-all duration-500 border border-white/10"
+            id="modal-content">
+            <button onclick="closeInstaModal()"
+                class="absolute top-6 right-6 z-20 w-10 h-10 bg-black/50 backdrop-blur-lg rounded-full flex items-center justify-center text-white hover:bg-gold hover:text-black transition-all">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="w-full md:w-3/5 aspect-square md:aspect-auto bg-black flex items-center justify-center">
+                <img id="modal-img" src="" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full md:w-2/5 p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 rounded-full border-2 border-gold p-0.5">
+                            <img src="img_src/567481064_18511846846064404_7018368480064640207_n.jpg"
+                                class="w-full h-full rounded-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-bold text-white tracking-tight">natanaelchapeu</p>
+                            <p class="text-[10px] text-gold uppercase tracking-widest font-medium">Siga no Instagram</p>
+                        </div>
+                    </div>
+                    <p id="modal-caption" class="text-gray-300 font-light leading-relaxed mb-8">
+                        Carregando conteúdo premium...
+                    </p>
+                </div>
+                <a id="modal-link" href="#" target="_blank"
+                    class="w-full py-4 bg-gold text-black font-black uppercase tracking-[0.2em] text-xs text-center btn-shimmer rounded-xl">
+                    Ver no Instagram
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7) SHIP (CTA Final) -->
+    <section id="contact"
+        class="min-h-screen relative flex items-center justify-center py-32 overflow-hidden border-t border-white/10">
+        <div class="absolute inset-0 z-0">
+            <img src="img_src/566152267_18511309474064404_3714371978726020341_n.jpg"
+                class="w-full h-full object-cover opacity-10 grayscale scale-110 blur-sm">
+            <div class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        </div>
+
+        <!-- Big Radial Gradient -->
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] max-w-[800px] max-h-[800px] bg-gold/10 rounded-full blur-[100px] pointer-events-none">
+        </div>
+
+        <div class="relative z-10 container mx-auto px-6 text-center">
+            <div
+                class="liquid-glass max-w-4xl mx-auto p-12 md:p-20 rounded-3xl border border-white/20 relative overflow-hidden group">
+                <!-- Hover Glow Effect -->
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-gold/0 via-gold/5 to-gold/0 group-hover:translate-x-[100%] transition-transform duration-1000 -translate-x-[100%]">
+                </div>
+
+                <h2 class="text-4xl md:text-7xl font-display font-bold mb-6">Pronto para assumir sua <br><span
+                        class="text-gold italic font-serif">Autoridade?</span></h2>
+                <p class="text-gray-400 mb-12 max-w-xl mx-auto text-lg font-light">Agende seu horário agora. Vagas
+                    extremamente limitadas para manter a exclusividade e a qualidade do nosso atendimento.</p>
+
+                <a href="https://wa.me/5511999999999"
+                    class="px-12 py-6 bg-gold text-black font-bold uppercase tracking-[0.2em] text-sm md:text-base hover:scale-105 transition-transform duration-300 btn-shimmer inline-flex items-center gap-4 rounded-sm">
+                    Agendar Horário <i data-lucide="calendar" class="w-5 h-5"></i>
+                </a>
+
+                <div
+                    class="mt-8 flex items-center justify-center gap-2 text-xs text-gray-500 uppercase tracking-widest">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    Atendimento com hora marcada
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black border-t border-white/5 text-center px-6 relative z-10">
+        <div class="flex justify-center items-center gap-3 mb-6">
+            <img src="img_src/logo_chapeu.png" class="h-12 w-auto logo-gold" alt="Logo">
+            <div class="text-2xl font-display font-bold tracking-tight">
+                <span class="text-gold">N</span>.CHAPÉU
+            </div>
+        </div>
+        <div class="flex justify-center gap-6 mb-8 text-gray-400">
+            <a href="#" class="hover:text-gold transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            <a href="#" class="hover:text-gold transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+            <a href="#" class="hover:text-gold transition-colors"><i data-lucide="map-pin" class="w-5 h-5"></i></a>
+        </div>
+        <p class="text-gray-600 text-xs uppercase tracking-widest font-medium">
+            &copy; 2026 Natanael Chapéu | Design Exclusivo. Todos os direitos reservados.
+        </p>
+    </footer>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="main.js"></script>
+</body>
+
+</html>
